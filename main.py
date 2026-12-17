@@ -1,4 +1,4 @@
-"""Write the cold-email subject line formula entry."""
+"""Write the cold-email subject line formula entry (final)."""
 
 from pathlib import Path
 

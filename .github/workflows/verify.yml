@@ -1,0 +1,21 @@
+name: verify
+
+"on": [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Run entry builder
+        run: python main.py
+      - name: Assert entry output
+        run: |
+          python -c "from pathlib import Path; from main import ENTRY; p = Path('/output/entry.txt'); p = p if p.exists() else Path('output/entry.txt'); data = p.read_text(encoding='utf-8'); assert data == ENTRY + '\n'; assert 1 <= len(ENTRY) <= 280; assert len(ENTRY.split()) < 40"
